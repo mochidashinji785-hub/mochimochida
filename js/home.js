@@ -8,6 +8,20 @@ document.addEventListener("pointerdown", () => {
   document.body.classList.remove("keyboard-navigation");
 });
 
+const background = document.getElementById("bg");
+if (background) {
+  const tileSize = 160;
+  const dotOffset = Math.random() < 0.5 ? 0 : tileSize / 2;
+  const pickDotPosition = (size) => {
+    const maxPosition = Math.max(0, size - 10 - dotOffset);
+    const positionCount = Math.floor(maxPosition / tileSize) + 1;
+    return dotOffset + Math.floor(Math.random() * positionCount) * tileSize;
+  };
+
+  background.style.setProperty("--heart-x", `${pickDotPosition(background.clientWidth)}px`);
+  background.style.setProperty("--heart-y", `${pickDotPosition(background.clientHeight)}px`);
+}
+
 const heroQuotes = [
   {
     text: "きっと、今日の広い朝は、あれのためにある。",

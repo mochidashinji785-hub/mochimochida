@@ -53,25 +53,42 @@ html.scrollbar-gutter-stable {
 }
 
 body {
+  position: relative;
+  min-height: 100vh;
   margin: 0;
   font-family:
     "Noto Serif JP",
     "Hiragino Mincho ProN",
     "Yu Mincho",
     serif;
-  color: #333;
+  color: #fff;
 }
 
 #bg {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: #fff;
-  background-image:
-    linear-gradient(#e2e2e2 1px, transparent 1px),
-    linear-gradient(90deg, #d0d0d0 1px, transparent 1px);
-  background-size: 30px 30px;
-  background-color: #f9f9f9;
+  background:
+    radial-gradient(var(--pattern-color, #ffd1e7) 2px, transparent 3px),
+    radial-gradient(var(--pattern-color, #ffd1e7) 2px, transparent 3px),
+    var(--diagonal-pattern, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cpath d='M0 0L160 160M0 160L160 0' fill='none' stroke='%23ffd1e7' stroke-width='1' stroke-dasharray='0.1%205.0426' stroke-linecap='round'/%3E%3C/svg%3E")),
+    var(--background-color, #ff42a4);
+  background-size: 160px 160px, 160px 160px, 160px 160px;
+  background-position: 80px 80px, 0 0, 0 0;
+  background-attachment: scroll;
+}
+
+body.home #bg::after {
+  position: absolute;
+  top: var(--heart-y, 0px);
+  left: var(--heart-x, 0px);
+  color: var(--pattern-color, #ffd1e7);
+  content: "❤";
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 
 header {
