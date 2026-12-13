@@ -1,17 +1,36 @@
 const siteBackgroundPalettes = [
-    { background: "#ff42a4", pattern: "#ffd1e7" },
-    { background: "#ffd400", pattern: "#FFEDB3" }
+    { background: "#ff42a4", pattern: "#ffd1e7", accent: "#c90072" },
+    { background: "#ffd400", pattern: "#FFEDB3", accent: "#a67c00" }
 ];
 const siteBackground = document.getElementById("bg");
 
 if (siteBackground) {
-    const palette = siteBackgroundPalettes[
-        Math.floor(Math.random() * siteBackgroundPalettes.length)
-    ];
+    const paletteStorageKey = "mochimochida-site-palette";
+    const navigationEntry = performance.getEntriesByType("navigation")[0];
+    const navigationType = navigationEntry ? navigationEntry.type : "navigate";
+    let storedPaletteIndex = null;
+
+    if (navigationType !== "reload") {
+        const storedIndex = sessionStorage.getItem(paletteStorageKey);
+        if (storedIndex !== null) {
+            storedPaletteIndex = Number(storedIndex);
+        }
+    }
+
+    let paletteIndex = Number.isInteger(storedPaletteIndex)
+        && storedPaletteIndex >= 0
+        && storedPaletteIndex < siteBackgroundPalettes.length
+        ? storedPaletteIndex
+        : Math.floor(Math.random() * siteBackgroundPalettes.length);
+
+    sessionStorage.setItem(paletteStorageKey, String(paletteIndex));
+    const palette = siteBackgroundPalettes[paletteIndex];
     const lineSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"><path d="M0 0L160 160M0 160L160 0" fill="none" stroke="${palette.pattern}" stroke-width="1" stroke-dasharray="0.1 5.0426" stroke-linecap="round"/></svg>`;
 
     siteBackground.style.setProperty("--background-color", palette.background);
     siteBackground.style.setProperty("--pattern-color", palette.pattern);
+    siteBackground.style.setProperty("--accent-color", palette.accent);
+    document.documentElement.style.setProperty("--accent-color", palette.accent);
     siteBackground.style.setProperty(
         "--diagonal-pattern",
         `url("data:image/svg+xml,${encodeURIComponent(lineSvg)}")`

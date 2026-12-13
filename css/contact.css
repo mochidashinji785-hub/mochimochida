@@ -57,14 +57,14 @@
 }
 
 #contactForm .other-option input[type="text"]:focus {
-  border-bottom: 1.5px solid #2aa8ba;
+  border-bottom: 1.5px solid #02262c;
   outline: none;
 }
 
 #contactForm input[type="radio"],
 #contactForm input[type="checkbox"] {
   margin-right: 8px;
-  accent-color: #2aa8ba;
+  accent-color: #02262c;
 }
 
 #contactForm select,
@@ -109,7 +109,7 @@
   margin-top: 0;
   padding: 0.4em calc(0.8em + 30px) 0.4em 0.8em;
   border: none;
-  border-bottom: 2px solid #2aa8ba;
+  border-bottom: 2px solid #02262c;
   background-color: transparent;
   font-size: 1em;
   cursor: pointer;
@@ -138,7 +138,7 @@
 }
 
 #contactForm textarea:focus {
-  outline: 1.5px solid #2aa8ba;
+  outline: 1.5px solid #02262c;
 }
 
 #pageOptions {
