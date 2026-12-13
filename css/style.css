@@ -103,13 +103,12 @@ header {
   gap: 20px;
 }
 
-.header-month {
+.header-day {
   margin: 0 0 -14px auto;
   font-family: "アプリ明朝", serif;
-  font-size: 0.9rem;
+  font-size: 1.1rem;
   line-height: 34px;
   white-space: nowrap;
-  color: #777;
 }
 
 h1 {
@@ -277,7 +276,7 @@ h2 {
 
 section p {
   line-height: 2;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
 }
 
 .not-found {
@@ -347,8 +346,6 @@ dd {
 .icon {
   width: 200px;
   aspect-ratio: 1 / 1;
-  border: 1px solid #bbb;
-  background: #eee;
   flex-shrink: 0;
   overflow: hidden;
 }
@@ -566,7 +563,7 @@ body.modal-open {
 
 /* iPadとか */
 @media (max-width: 900px){
-  .header-month {
+  .header-day {
     display: none;
   }
 }
