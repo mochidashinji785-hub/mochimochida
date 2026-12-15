@@ -4,7 +4,20 @@ const siteBackgroundPalettes = [
 ];
 const siteBackground = document.getElementById("bg");
 
-if (siteBackground) {
+if (siteBackground && document.body.classList.contains("not-found-page")) {
+    const tileSize = 160;
+    const dotOffset = Math.random() < 0.5 ? 0 : tileSize / 2;
+    const pickDotPosition = (size) => {
+        const maxPosition = Math.max(0, size - 10 - dotOffset);
+        const positionCount = Math.floor(maxPosition / tileSize) + 1;
+        return dotOffset + Math.floor(Math.random() * positionCount) * tileSize;
+    };
+
+    siteBackground.style.setProperty("--heart-x", `${pickDotPosition(siteBackground.clientWidth)}px`);
+    siteBackground.style.setProperty("--heart-y", `${pickDotPosition(siteBackground.clientHeight)}px`);
+}
+
+if (siteBackground && !document.body.classList.contains("not-found-page")) {
     const paletteStorageKey = "mochimochida-site-palette";
     const navigationEntry = performance.getEntriesByType("navigation")[0];
     const navigationType = navigationEntry ? navigationEntry.type : "navigate";

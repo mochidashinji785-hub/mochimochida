@@ -85,7 +85,7 @@ body.home #bg::after {
   color: var(--pattern-color, #ffd1e7);
   content: "❤";
   font-family: Arial, sans-serif;
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1;
   transform: translate(-50%, -50%);
   pointer-events: none;
@@ -154,34 +154,68 @@ details.library-menu {
   position: relative;
 }
 
+/* 作品庫ボタン */
+.library-menu summary {
+  transition: background 0.2s;
+}
+
+/* プルダウン */
 .submenu {
   position: absolute;
+  top: 100%;
+  left: 0;
   z-index: 10;
-  width: 220px;
-  max-width: 80vw;
+  width: 100%;
+  box-sizing: border-box;
+  background: #f5f5f5;
+  border: 1px solid #ccc;
 }
 
+/* 各リンク */
 .submenu a {
-  display: block;
-  background: #444;
-  border-top: 1px solid #666;
-  padding: 5px 12px;
-  font-size: 0.85rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  background: transparent;
+  color: #333;
+  border-bottom: 1px solid #ddd;
+  padding: 9px 10px;
+  font-size: 0.9rem;
   text-align: left;
-  white-space: normal;
-  overflow-wrap: break-word;
+  white-space: nowrap;
+  transition: background 0.2s;
 }
 
+.submenu a:last-child {
+  border-bottom: none;
+}
+
+/* 英語表記 */
 .submenu span {
-  display: block;
-  font-size: 0.6rem;
-  opacity: 0.8;
+  display: inline;
+  font-size: 0.7rem;
+  color: #888;
+  font-style: normal;
+  opacity: 1;
+  letter-spacing: 0.05em;
 }
 
-.submenu a:hover,
-nav > a:hover,
-summary:hover {
+/* ホバー */
+.submenu a:hover {
+  background: #e5e5e5;
+  color: #111;
+}
+
+nav > a:hover {
   background: #555;
+}
+
+/* 作品庫ボタンのホバー */
+.library-menu summary:hover,
+.library-menu[open] summary {
+  background: #555;
+  color: #fff;
 }
 
 main {
