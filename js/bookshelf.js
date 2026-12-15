@@ -115,16 +115,26 @@ function setupBookTextModal() {
   document.querySelectorAll("[data-text-modal]").forEach((modal) => {
     const title = modal.querySelector("[data-modal-title]");
     const content = modal.querySelector("[data-modal-content]");
-    const frame = modal.querySelector("[data-modal-frame]");
     const closeButton = modal.querySelector("[data-modal-close]");
     let pageScrollY = 0;
+    let textRequestId = 0;
 
-    if (!title || !content || !frame) return;
+    if (!content) return;
 
-    document.querySelectorAll("[data-modal-text]").forEach((button) => {
-      button.addEventListener("click", () => {
+    document.querySelectorAll("[data-modal-text], [data-modal-inline]").forEach((button) => {
+      button.addEventListener("click", async () => {
         const textPath = button.dataset.modalText;
-        if (!textPath) {
+        const inlineContentId = button.dataset.modalInline;
+        const inlineTemplate = inlineContentId
+          ? document.getElementById(inlineContentId)
+          : null;
+
+        if (inlineContentId && !(inlineTemplate instanceof HTMLTemplateElement)) {
+          console.error(`短歌本文のテンプレートが見つかりません: ${inlineContentId}`);
+          return;
+        }
+
+        if (!inlineContentId && !textPath) {
           console.error("モーダルのテキストファイルが指定されていません。");
           return;
         }
@@ -135,52 +145,62 @@ function setupBookTextModal() {
         const strikethrough = button.dataset.strikethrough;
         const strikethroughIndex = strikethrough ? titleText.indexOf(strikethrough) : -1;
 
-        if (strikethroughIndex === -1) {
-          title.textContent = titleText;
-        } else {
-          const deletedText = document.createElement("del");
-          deletedText.textContent = strikethrough;
-          title.replaceChildren(
-            document.createTextNode(titleText.slice(0, strikethroughIndex)),
-            deletedText,
-            document.createTextNode(titleText.slice(strikethroughIndex + strikethrough.length))
-          );
+        if (title) {
+          if (strikethroughIndex === -1) {
+            title.textContent = titleText;
+          } else {
+            const deletedText = document.createElement("del");
+            deletedText.textContent = strikethrough;
+            title.replaceChildren(
+              document.createTextNode(titleText.slice(0, strikethroughIndex)),
+              deletedText,
+              document.createTextNode(titleText.slice(strikethroughIndex + strikethrough.length))
+            );
+          }
         }
 
+        const requestId = ++textRequestId;
         content.textContent = "読み込み中…";
-        frame.src = textPath;
         pageScrollY = window.scrollY;
         document.body.style.top = `-${pageScrollY}px`;
         document.body.classList.add("modal-open");
         modal.showModal();
+
+        if (inlineTemplate instanceof HTMLTemplateElement) {
+          content.replaceChildren(inlineTemplate.content.cloneNode(true));
+          return;
+        }
+
+        try {
+          const response = await fetch(textPath);
+          if (!response.ok) {
+            throw new Error(`${textPath} を読み込めませんでした: ${response.status}`);
+          }
+
+          const text = await response.text();
+          if (requestId !== textRequestId || !modal.open) return;
+          content.textContent = text;
+        } catch (error) {
+          if (requestId !== textRequestId || !modal.open) return;
+          console.error(error);
+          content.textContent = "本文を読み込めませんでした。";
+        }
       });
     });
 
-    window.addEventListener("message", (event) => {
-      if (event.source !== frame.contentWindow) return;
-
-      const message = event.data;
-      if (!message || message.type !== "modal-text" || typeof message.text !== "string") return;
-      content.textContent = message.text;
+    closeButton?.addEventListener("click", () => {
+      textRequestId += 1;
+      modal.close();
     });
 
-    closeButton?.addEventListener("click", () => modal.close());
-
-    modal.addEventListener("click", (event) => {
-      if (event.target === modal) modal.close();
+    modal.addEventListener("cancel", (event) => {
+      event.preventDefault();
     });
 
     modal.addEventListener("close", () => {
       document.body.classList.remove("modal-open");
       document.body.style.top = "";
       window.scrollTo(0, pageScrollY);
-    });
-
-    modal.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        modal.close();
-      }
     });
   });
 }
