@@ -1,5 +1,6 @@
 * {
   box-sizing: border-box;
+  font-family: "コーポレート・ロゴM", serif;
 }
 
 html.scrollbar-gutter-stable {
@@ -7,8 +8,14 @@ html.scrollbar-gutter-stable {
 }
 
 @font-face {
-  font-family: "タイムマシンわ号";
-  src: url("../font/timemachine-wa.ttf") format("truetype");
+  font-family: "コーポレート・ロゴB";
+  src: url("../font/Corporate-Logo-Bold-ver2.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "コーポレート・ロゴM";
+  src: url("../font/Corporate-Logo-Medium-ver2.ttf") format("truetype");
   font-display: swap;
 }
 
@@ -25,30 +32,8 @@ html.scrollbar-gutter-stable {
 }
 
 @font-face {
-  font-family: "なごみ極細ゴシック";
-  src: url("../font/NagomiGokubosoGothic-ExtraLight.otf") format("truetype");
-  font-display: swap;
-}
-
-@font-face {
   font-family: "ワープロ明朝";
-  src: url("../font/wapuro-mincho.otf") format("truetype");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "KazukiReiwa Regular";
-  src: url("../font/KazukiReiwa - Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "KazukiReiwa Light";
-  src: url("../font/KazukiReiwa - Light.ttf") format("truetype");
-  font-weight: 300;
-  font-style: normal;
+  src: url("../font/wapuro-mincho.otf") format("opentype");
   font-display: swap;
 }
 
@@ -105,18 +90,18 @@ header {
 
 .header-day {
   margin: 0 0 -14px auto;
-  font-family: "アプリ明朝", serif;
   font-size: 1.1rem;
   line-height: 34px;
   white-space: nowrap;
+  letter-spacing: 0.08em;
 }
 
 h1 {
   margin: 0;
-  font-family: "アプリ明朝", serif;
-  font-size: 34px;
+  font-family: "コーポレート・ロゴB", serif;
+  font-size: 40px;
   font-weight: normal;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.3em;
   line-height: 34px;
 }
 
@@ -278,7 +263,6 @@ body.keyboard-navigation .hero-secret-trigger:focus,
 
 .hero-quote p {
   margin-top: 0;
-  font-family: "アプリ明朝", serif;
   font-size: 1.1em;
   line-height: 1.8;
   white-space: pre-line;
@@ -362,7 +346,6 @@ dl {
 }
 
 dt {
-  color: #666;
   text-align: right;
   font-weight: 600;
 }
@@ -510,8 +493,12 @@ body.modal-open {
   overflow-y: auto;
   overscroll-behavior: contain;
   white-space: pre-wrap;
-  font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-family: "アプリ明朝", "Yu Mincho", "Hiragino Mincho ProN", serif;
   line-height: 1.8;
+}
+
+.modal-text-content * {
+  font-family: "アプリ明朝", "Yu Mincho", "Hiragino Mincho ProN", serif;
 }
 
 .secret-info-group {
@@ -734,29 +721,44 @@ footer {
   font-family: "ワープロ明朝", serif;
   position: absolute;
   z-index: 1000;
-  max-width: 80vw;
-  padding: 6px 12px;
-  background: #fff176;
-  color: #164653;
+  width: max-content;
+  max-width: min(80vw, calc(100% - 16px));
+  padding: 12px 20px;
+  border-radius: 10px;
+  background-color: #e6e5ef;
+  color: #333;
   font-size: 14px;
   line-height: 1.4;
-  white-space: nowrap;
   pointer-events: none;
+  isolation: isolate;
   transform: translate(-50%, -100%);
+}
+
+#page-gif {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 77px;
+  max-width: 20vw;
+  max-height: 16vh;
+  object-fit: contain;
+  z-index: 999;
+  pointer-events: none;
+  visibility: hidden;
 }
 
 .gif-bubble::after {
   content: "";
-
   position: absolute;
   top: calc(100% - 1px);
   left: var(--tail-x, 50%);
-  transform: translateX(-50%);
-
-  width: 7px;
-  height: 7px;
-  border-top: 7px solid #fff176;
-  border-right: 7px solid #fff176;
+  z-index: -1;
+  width: 20px;
+  height: 12px;
+  box-sizing: border-box;
+  background-color: #e6e5ef;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  translate: -50% 0;
 }
 
 .gif-bubble.is-below {
@@ -766,8 +768,5 @@ footer {
 .gif-bubble.is-below::after {
   top: auto;
   bottom: calc(100% - 1px);
-  border-top: 0;
-  border-right: 0;
-  border-bottom: 7px solid #fff176;
-  border-left: 7px solid #fff176;
+  clip-path: polygon(0 100%, 100% 100%, 50% 0);
 }

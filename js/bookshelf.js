@@ -45,28 +45,6 @@ function setupBookSlider() {
   });
 }
 
-function setupPageGifPlacement() {
-  document.querySelectorAll("#page-gif").forEach((pageGif) => {
-    if (pageGif.dataset.placementReady === "true") return;
-    pageGif.dataset.placementReady = "true";
-
-    const placePageGif = () => {
-      const bounds = pageGif.getBoundingClientRect();
-      const maxLeft = Math.max(0, window.innerWidth - bounds.width);
-      const maxTop = Math.max(0, window.innerHeight - bounds.height);
-      pageGif.style.left = `${window.scrollX + Math.random() * maxLeft}px`;
-      pageGif.style.top = `${window.scrollY + Math.random() * maxTop}px`;
-      pageGif.style.visibility = "visible";
-    };
-
-    if (pageGif.complete) {
-      placePageGif();
-    } else {
-      pageGif.addEventListener("load", placePageGif, { once: true });
-    }
-  });
-}
-
 function setupBookUnlock() {
   document.querySelectorAll("[data-book-unlock]").forEach((unlock) => {
     const form = unlock.querySelector("[data-unlock-form]");
@@ -206,6 +184,5 @@ function setupBookTextModal() {
 }
 
 setupBookSlider();
-setupPageGifPlacement();
 setupBookUnlock();
 setupBookTextModal();

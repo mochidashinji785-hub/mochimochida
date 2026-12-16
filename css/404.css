@@ -133,7 +133,7 @@ body.not-found-page .not-found-home {
   border-bottom: 1.3px solid rgba(102, 102, 102, 0.75);
   background: transparent;
   color: #666;
-  font: inherit;
+  font-family: initial;
   font-size: 1rem;
   letter-spacing: 0.1em;
   transition: opacity 0.3s, transform 0.3s;

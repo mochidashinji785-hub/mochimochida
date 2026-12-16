@@ -124,40 +124,6 @@
   font-family: inherit;
 }
 
-.book-title--kazuki {
-  font-family: "KazukiReiwa Regular", serif;
-}
-
-.book-title--chogokubo {
-  font-family: "なごみ極細ゴシック", sans-serif;
-}
-
-.book-title--timemachine {
-  font-family: "タイムマシンわ号", serif;
-}
-
-.book-subtitle {
-  font-family: "KazukiReiwa Light", serif;
-  font-weight: 300;
-}
-
-.bookshelf .book-subtitle {
-  font-size: 0.7rem;
-  color: #888;
-  margin: 0;
-}
-
-.book-info .book-title,
-.book-info .book-subtitle {
-  margin-top: 0;
-  margin-bottom: 0;
-  line-height: 1.4;
-}
-
-.book .book-subtitle {
-  font-size: 1.2rem;
-}
-
 .book-title-r18 {
   display: flex;
   align-items: center;
@@ -176,20 +142,6 @@
 .book-item:focus-visible .book-cover {
   transform: translateY(-4px);
   box-shadow: 3px 6px 9px #0002;
-}
-
-/* 詳細ページ */
-#page-gif {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 88px;
-  max-width: 20vw;
-  max-height: 16vh;
-  object-fit: contain;
-  z-index: 999;
-  pointer-events: none;
-  visibility: hidden;
 }
 
 .book {

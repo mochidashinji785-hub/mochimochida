@@ -1,6 +1,6 @@
 const siteBackgroundPalettes = [
     { background: "#ff42a4", pattern: "#ffd1e7", accent: "#c90072" },
-    { background: "#ffd400", pattern: "#FFEDB3", accent: "#a67c00" }
+    { background: "#ffd400", pattern: "#FFEDB3", accent: "#f0ec78" }
 ];
 const siteBackground = document.getElementById("bg");
 
@@ -48,16 +48,6 @@ if (siteBackground && !document.body.classList.contains("not-found-page")) {
         "--diagonal-pattern",
         `url("data:image/svg+xml,${encodeURIComponent(lineSvg)}")`
     );
-}
-
-async function include(id, file) {
-    try {
-        const response = await fetch(file);
-        if (!response.ok) throw new Error(`${file} を読み込めませんでした: ${response.status}`);
-        document.getElementById(id).innerHTML = await response.text();
-    } catch (error) {
-        console.error(error);
-    }
 }
 
 function setupModalScrollbars() {
@@ -173,18 +163,54 @@ function setupModalScrollbars() {
 }
 
 const draggableImageMessages = {
-    "9c7b": [
-        "　　　　　　　　　　　",
-        "今日の空って何色？",
-        "（幸せでHappyでキャッキャウフフな荼ホさん、書きたい）"
-    ],
-    "a1f3": [
-        "俺がヒーローになったら、会いにおいで",
-        "じゃ、待ってるよ。ツクヨミ",
-        "（常闇くん、かっこよすぎて滅）"
-    ],
-    default: ["夜露死苦"]
+    default: [
+        "ごゆっくりどうぞ。",
+        "そんな日もある。",
+        "……ねんむい。",
+        "おばけちゃんはどこにでもいます。"
+    ]
 };
+
+function setupPageGifPlacement() {
+    let image = document.querySelector("#page-gif");
+    if (!image) {
+        const commonScript = Array.from(document.scripts)
+            .find((script) => script.src && new URL(script.src).pathname.endsWith("/common.js"));
+        if (!commonScript) {
+            console.error("共通スクリプトのURLを特定できないため、おばけちゃんを表示できません。");
+            return;
+        }
+
+        image = document.createElement("img");
+        image.id = "page-gif";
+        image.src = new URL("../image/obake.GIF", commonScript.src).href;
+        image.alt = "";
+        image.setAttribute("aria-hidden", "true");
+        document.documentElement.appendChild(image);
+    }
+
+    if (image.dataset.placementReady === "true") return;
+    image.dataset.placementReady = "true";
+
+    const placeImage = () => {
+        const bounds = image.getBoundingClientRect();
+        const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+        const maxLeft = Math.max(0, viewportWidth - bounds.width);
+        const maxTop = Math.max(0, window.innerHeight - bounds.height);
+        image.style.left = `${window.scrollX + Math.random() * maxLeft}px`;
+        image.style.top = `${window.scrollY + Math.random() * maxTop}px`;
+        image.style.visibility = "visible";
+    };
+
+    if (image.complete) {
+        placeImage();
+    } else {
+        image.addEventListener("load", placeImage, { once: true });
+        image.addEventListener("error", () => {
+            image.style.visibility = "hidden";
+        }, { once: true });
+    }
+}
 
 function setupDraggableImages() {
     document.querySelectorAll("#page-gif").forEach((image) => {
@@ -218,7 +244,7 @@ function setupDraggableImages() {
         bubble.hidden = true;
         bubble.setAttribute("role", "status");
         bubble.setAttribute("aria-live", "polite");
-        document.body.appendChild(bubble);
+        document.documentElement.appendChild(bubble);
 
         const showBubble = () => {
             const imageBounds = image.getBoundingClientRect();
@@ -229,23 +255,24 @@ function setupDraggableImages() {
             bubble.classList.remove("is-below");
 
             const bubbleBounds = bubble.getBoundingClientRect();
+            const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
             const centerX = Math.min(
-                window.innerWidth - bubbleBounds.width / 2 - 8,
+                viewportWidth - bubbleBounds.width / 2 - 8,
                 Math.max(bubbleBounds.width / 2 + 8, imageBounds.left + imageBounds.width / 2)
             );
             const bubbleLeft = centerX - bubbleBounds.width / 2;
             const tailX = Math.min(
-                bubbleBounds.width - 7,
-                Math.max(7, imageBounds.left + imageBounds.width / 2 - bubbleLeft)
+                bubbleBounds.width - 10,
+                Math.max(10, imageBounds.left + imageBounds.width / 2 - bubbleLeft)
             );
             bubble.style.setProperty("--tail-x", `${tailX}px`);
             bubble.style.left = `${window.scrollX + centerX}px`;
 
             if (imageBounds.top < bubbleBounds.height + 16) {
                 bubble.classList.add("is-below");
-                bubble.style.top = `${window.scrollY + imageBounds.bottom + 15}px`;
+                bubble.style.top = `${window.scrollY + imageBounds.bottom + 21}px`;
             } else {
-                bubble.style.top = `${window.scrollY + imageBounds.top - 8}px`;
+                bubble.style.top = `${window.scrollY + imageBounds.top - 20}px`;
             }
 
             window.clearTimeout(bubbleTimer);
@@ -268,11 +295,15 @@ function setupDraggableImages() {
                 pointerId: event.pointerId,
                 startX: event.pageX,
                 startY: event.pageY,
-                left: parseFloat(image.style.left) || 0,
-                top: parseFloat(image.style.top) || 0,
+                left: bounds.left + window.scrollX,
+                top: bounds.top + window.scrollY,
                 moved: false,
-                maxLeft: Math.max(0, document.documentElement.scrollWidth - bounds.width),
-                maxTop: Math.max(0, document.documentElement.scrollHeight - bounds.height)
+                maxLeft: Math.max(0, document.documentElement.clientWidth - bounds.width),
+                maxTop: Math.max(
+                    window.innerHeight,
+                    document.documentElement.scrollHeight,
+                    document.body.scrollHeight
+                ) - bounds.height
             };
             image.style.cursor = "grabbing";
             image.setPointerCapture(event.pointerId);
@@ -309,6 +340,7 @@ function setupDraggableImages() {
 
 async function init() {
     setupModalScrollbars();
+    setupPageGifPlacement();
     setupDraggableImages();
 
     const siteTitle = document.querySelector("header h1");
