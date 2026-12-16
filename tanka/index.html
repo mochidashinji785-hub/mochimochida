@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,noarchive,nofollow,noimageindex">
+  <title>作品庫 / 短歌</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/bookshelf.css">
+</head>
+
+<body>
+  <div id="bg"></div>
+
+  <header>
+    <h1>あたしたち展望所</h1>
+
+    <nav>
+      <a href="../index.html">トップ</a>
+      <a href="../profile.html">管理人</a>
+      <details class="library-menu">
+        <summary>作品庫</summary>
+        <div class="submenu">
+          <a href="../novel/index.html">小説<span>novel</span></a>
+          <a href="index.html">短歌<span>tanka</span></a>
+          <a href="../poem/index.html">詩<span>poem</span></a>
+        </div>
+      </details>
+      <a href="../contact.html">連絡先</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="bookshelf bookshelf--tokoho">
+
+      <h2>作品庫</h2>
+
+      <p class="shelf-description">
+        これまでに詠んだ短歌の一覧です。
+      </p>
+
+      <div class="shelf-section">
+        <h3>卒業まで</h3>
+
+        <div class="books">
+
+          <button
+            type="button"
+            class="book-item"
+            data-modal-inline="tanka-1"
+            aria-haspopup="dialog"
+          >
+            <div class="book-cover no-image">
+              <img src="#" alt="短歌">
+            </div>
+          </button>
+          <template id="tanka-1">
+            <div>風光る　今日すれちがう人皆にメイクの秘訣を教えたい朝</div>
+          </template>
+
+          <button
+            type="button"
+            class="book-item"
+            data-modal-inline="tanka-2"
+            aria-haspopup="dialog"
+          >
+            <div class="book-cover no-image">
+              <img src="#" alt="短歌">
+            </div>
+          </button>
+          <template id="tanka-2">
+            <div>わざと髪高く結んだスカートの長さで友達が決まる春</div>
+          </template>
+
+          <button
+            type="button"
+            class="book-item"
+            data-modal-inline="tanka-2"
+            aria-haspopup="dialog"
+          >
+            <div class="book-cover no-image">
+              <img src="#" alt="短歌">
+            </div>
+          </button>
+          <template id="tanka-2">
+            <div>わざと髪高く結んだスカートの長さで友達が決まる春</div>
+          </template>
+
+          <button
+            type="button"
+            class="book-item"
+            data-modal-inline="tanka-2"
+            aria-haspopup="dialog"
+          >
+            <div class="book-cover no-image">
+              <img src="#" alt="短歌">
+            </div>
+          </button>
+          <template id="tanka-2">
+            <div>わざと髪高く結んだスカートの長さで友達が決まる春</div>
+          </template>
+
+          <button
+            type="button"
+            class="book-item"
+            data-modal-inline="tanka-2"
+            aria-haspopup="dialog"
+          >
+            <div class="book-cover no-image">
+              <img src="#" alt="短歌">
+            </div>
+          </button>
+          <template id="tanka-2">
+            <div>わざと髪高く結んだスカートの長さで友達が決まる春</div>
+          </template>
+
+          <button
+            type="button"
+            class="book-item"
+            data-modal-inline="tanka-2"
+            aria-haspopup="dialog"
+          >
+            <div class="book-cover no-image">
+              <img src="#" alt="短歌">
+            </div>
+          </button>
+          <template id="tanka-2">
+            <div>わざと髪高く結んだスカートの長さで友達が決まる春</div>
+          </template>
+
+        </div>
+      </div>
+      
+      <div class="shelf-section">
+        <h3>新卒から</h3>
+
+        <div class="books">
+
+          <button
+            type="button"
+            class="book-item"
+            data-modal-inline="tanka-3"
+            aria-haspopup="dialog"
+          >
+            <div class="book-cover no-image">
+              <img src="#" alt="短歌">
+            </div>
+          </button>
+          <template id="tanka-3">
+            <div>残業して帰る　閉まっていてもなお楽しい桜まつりの屋台</div>
+          </template>
+
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <dialog class="text-modal text-modal--tanka" data-text-modal aria-label="短歌本文">
+    <div class="modal-text-content" data-modal-content></div>
+    <div class="text-modal-footer">
+      <button type="button" class="modal-close" data-modal-close>閉じる</button>
+    </div>
+  </dialog>
+
+  <footer>
+    © 2026 mochimochida<br>
+    <a href="../404.html?from=hidden" class="hidden-elements">スペシャルサンクス、R氏</a>
+  </footer>
+
+  <script src="../js/bookshelf.js"></script>
+  <script src="../js/common.js"></script>
+</body>
+</html>

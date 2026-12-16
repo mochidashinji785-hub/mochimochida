@@ -3,34 +3,36 @@
 // ==========================================
 
 const GOOGLE_FORM_URL =
-  "https://docs.google.com/forms/d/e/1FAIpQLSfUG9axyWGu8VPHTq721mz_Dp3BuSJLv6QdBVrn4SIOlrFo1g/formResponse";
+  "https://docs.google.com/forms/d/e/1FAIpQLSeQwtvvKKrb6QE4ddpdHp8Dpj72ZIRLdkaGC3mX2Xme6YlsfA/formResponse";
 
 // Googleフォームのentry IDを設定
 const ENTRY_IDS = {
-  category: "entry.2126139826",
-  book: "entry.1926963196",
-  bookMessage: "entry.109613024",
-  pages: "entry.1283088952",
-  bugMessage: "entry.745806829",
-  otherDetail: "entry.626174794"
+  category: "entry.2072786532",
+  book: "entry.434118937",
+  bookMessage: "entry.1101111103",
+  pages: "entry.744147934",
+  bugMessage: "entry.1286975814",
+  otherDetail: "entry.1985843035"
 };
 
 // ==========================================
 // 選択肢設定
 // ==========================================
 
-// 質問2：本の選択肢
+// 質問2：作品の選択肢
 const books = [
-  "遺灰と黙示録",
-  "無光の街のオフィーリア ―あの日見た蒼炎、空と声の色―"
+  "小説",
+  "詩",
+  "短歌",
+  "イラスト",
 ];
 
 // 質問4：該当ページ
 const pages = [
-  "Home",
-  "Profile",
-  "Library",
-  "Contact"
+  "トップ",
+  "管理人",
+  "作品庫",
+  "連絡先"
 ];
 
 // ==========================================
@@ -105,7 +107,7 @@ form.querySelectorAll('input[name="category"]')
       otherDetail.disabled = true;
       bookSelect.required = false;
 
-      // 本の感想・誤字報告
+      // 作品についての感想・誤字報告
       if (value === "作品についての感想・誤字報告") {
         bookSection.hidden = false;
         bookSelect.required = true;

@@ -1,11 +1,53 @@
-async function include(id, file) {
-    try {
-        const response = await fetch(file);
-        if (!response.ok) throw new Error(`${file} を読み込めませんでした: ${response.status}`);
-        document.getElementById(id).innerHTML = await response.text();
-    } catch (error) {
-        console.error(error);
+const siteBackgroundPalettes = [
+    { background: "#ff42a4", pattern: "#ffd1e7", accent: "#c90072" },
+    { background: "#ffd400", pattern: "#FFEDB3", accent: "#f0ec78" }
+];
+const siteBackground = document.getElementById("bg");
+
+if (siteBackground && document.body.classList.contains("not-found-page")) {
+    const tileSize = 160;
+    const dotOffset = Math.random() < 0.5 ? 0 : tileSize / 2;
+    const pickDotPosition = (size) => {
+        const maxPosition = Math.max(0, size - 10 - dotOffset);
+        const positionCount = Math.floor(maxPosition / tileSize) + 1;
+        return dotOffset + Math.floor(Math.random() * positionCount) * tileSize;
+    };
+
+    siteBackground.style.setProperty("--heart-x", `${pickDotPosition(siteBackground.clientWidth)}px`);
+    siteBackground.style.setProperty("--heart-y", `${pickDotPosition(siteBackground.clientHeight)}px`);
+}
+
+if (siteBackground && !document.body.classList.contains("not-found-page")) {
+    const paletteStorageKey = "mochimochida-site-palette";
+    const navigationEntry = performance.getEntriesByType("navigation")[0];
+    const navigationType = navigationEntry ? navigationEntry.type : "navigate";
+    let storedPaletteIndex = null;
+
+    if (navigationType !== "reload") {
+        const storedIndex = sessionStorage.getItem(paletteStorageKey);
+        if (storedIndex !== null) {
+            storedPaletteIndex = Number(storedIndex);
+        }
     }
+
+    let paletteIndex = Number.isInteger(storedPaletteIndex)
+        && storedPaletteIndex >= 0
+        && storedPaletteIndex < siteBackgroundPalettes.length
+        ? storedPaletteIndex
+        : Math.floor(Math.random() * siteBackgroundPalettes.length);
+
+    sessionStorage.setItem(paletteStorageKey, String(paletteIndex));
+    const palette = siteBackgroundPalettes[paletteIndex];
+    const lineSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"><path d="M0 0L160 160M0 160L160 0" fill="none" stroke="${palette.pattern}" stroke-width="1" stroke-dasharray="0.1 5.0426" stroke-linecap="round"/></svg>`;
+
+    siteBackground.style.setProperty("--background-color", palette.background);
+    siteBackground.style.setProperty("--pattern-color", palette.pattern);
+    siteBackground.style.setProperty("--accent-color", palette.accent);
+    document.documentElement.style.setProperty("--accent-color", palette.accent);
+    siteBackground.style.setProperty(
+        "--diagonal-pattern",
+        `url("data:image/svg+xml,${encodeURIComponent(lineSvg)}")`
+    );
 }
 
 function setupModalScrollbars() {
@@ -121,18 +163,54 @@ function setupModalScrollbars() {
 }
 
 const draggableImageMessages = {
-    "9c7b": [
-        "　　　　　　　　　　　",
-        "今日の空って何色？",
-        "（幸せでHappyでキャッキャウフフな荼ホさん、書きたい）"
-    ],
-    "a1f3": [
-        "俺がヒーローになったら、会いにおいで",
-        "じゃ、待ってるよ。ツクヨミ",
-        "（常闇くん、かっこよすぎて滅）"
-    ],
-    default: ["夜露死苦"]
+    default: [
+        "ごゆっくりどうぞ。",
+        "そんな日もある。",
+        "……ねんむい。",
+        "おばけちゃんはどこにでもいます。"
+    ]
 };
+
+function setupPageGifPlacement() {
+    let image = document.querySelector("#page-gif");
+    if (!image) {
+        const commonScript = Array.from(document.scripts)
+            .find((script) => script.src && new URL(script.src).pathname.endsWith("/common.js"));
+        if (!commonScript) {
+            console.error("共通スクリプトのURLを特定できないため、おばけちゃんを表示できません。");
+            return;
+        }
+
+        image = document.createElement("img");
+        image.id = "page-gif";
+        image.src = new URL("../image/obake.GIF", commonScript.src).href;
+        image.alt = "";
+        image.setAttribute("aria-hidden", "true");
+        document.documentElement.appendChild(image);
+    }
+
+    if (image.dataset.placementReady === "true") return;
+    image.dataset.placementReady = "true";
+
+    const placeImage = () => {
+        const bounds = image.getBoundingClientRect();
+        const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+        const maxLeft = Math.max(0, viewportWidth - bounds.width);
+        const maxTop = Math.max(0, window.innerHeight - bounds.height);
+        image.style.left = `${window.scrollX + Math.random() * maxLeft}px`;
+        image.style.top = `${window.scrollY + Math.random() * maxTop}px`;
+        image.style.visibility = "visible";
+    };
+
+    if (image.complete) {
+        placeImage();
+    } else {
+        image.addEventListener("load", placeImage, { once: true });
+        image.addEventListener("error", () => {
+            image.style.visibility = "hidden";
+        }, { once: true });
+    }
+}
 
 function setupDraggableImages() {
     document.querySelectorAll("#page-gif").forEach((image) => {
@@ -166,7 +244,7 @@ function setupDraggableImages() {
         bubble.hidden = true;
         bubble.setAttribute("role", "status");
         bubble.setAttribute("aria-live", "polite");
-        document.body.appendChild(bubble);
+        document.documentElement.appendChild(bubble);
 
         const showBubble = () => {
             const imageBounds = image.getBoundingClientRect();
@@ -177,23 +255,24 @@ function setupDraggableImages() {
             bubble.classList.remove("is-below");
 
             const bubbleBounds = bubble.getBoundingClientRect();
+            const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
             const centerX = Math.min(
-                window.innerWidth - bubbleBounds.width / 2 - 8,
+                viewportWidth - bubbleBounds.width / 2 - 8,
                 Math.max(bubbleBounds.width / 2 + 8, imageBounds.left + imageBounds.width / 2)
             );
             const bubbleLeft = centerX - bubbleBounds.width / 2;
             const tailX = Math.min(
-                bubbleBounds.width - 7,
-                Math.max(7, imageBounds.left + imageBounds.width / 2 - bubbleLeft)
+                bubbleBounds.width - 10,
+                Math.max(10, imageBounds.left + imageBounds.width / 2 - bubbleLeft)
             );
             bubble.style.setProperty("--tail-x", `${tailX}px`);
             bubble.style.left = `${window.scrollX + centerX}px`;
 
             if (imageBounds.top < bubbleBounds.height + 16) {
                 bubble.classList.add("is-below");
-                bubble.style.top = `${window.scrollY + imageBounds.bottom + 15}px`;
+                bubble.style.top = `${window.scrollY + imageBounds.bottom + 21}px`;
             } else {
-                bubble.style.top = `${window.scrollY + imageBounds.top - 8}px`;
+                bubble.style.top = `${window.scrollY + imageBounds.top - 20}px`;
             }
 
             window.clearTimeout(bubbleTimer);
@@ -216,11 +295,15 @@ function setupDraggableImages() {
                 pointerId: event.pointerId,
                 startX: event.pageX,
                 startY: event.pageY,
-                left: parseFloat(image.style.left) || 0,
-                top: parseFloat(image.style.top) || 0,
+                left: bounds.left + window.scrollX,
+                top: bounds.top + window.scrollY,
                 moved: false,
-                maxLeft: Math.max(0, document.documentElement.scrollWidth - bounds.width),
-                maxTop: Math.max(0, document.documentElement.scrollHeight - bounds.height)
+                maxLeft: Math.max(0, document.documentElement.clientWidth - bounds.width),
+                maxTop: Math.max(
+                    window.innerHeight,
+                    document.documentElement.scrollHeight,
+                    document.body.scrollHeight
+                ) - bounds.height
             };
             image.style.cursor = "grabbing";
             image.setPointerCapture(event.pointerId);
@@ -257,40 +340,36 @@ function setupDraggableImages() {
 
 async function init() {
     setupModalScrollbars();
+    setupPageGifPlacement();
     setupDraggableImages();
 
     const siteTitle = document.querySelector("header h1");
     if (siteTitle && Math.random() < 0.0001) {
-        siteTitle.textContent = "root書架/書架";
+        siteTitle.textContent = "Our Observation Point";
     }
 
     const header = document.querySelector("header");
-    if (header && !header.querySelector(".header-month")) {
-        const monthText = document.createElement("p");
-        monthText.className = "header-month";
-        const fixedMonthText = [
-            "年越し蕎麦、毎日食べたかったです。",
-            "チョコの甘みはあんまり得意じゃないけれど、チョコって可愛いから好きです。",
-            "そろそろ夏用のブレンディスティックをストックしないといけないなぁ、と思うなど。",
-            "4月は管理人の誕生日です。めでたいことです。",
-            "夏の蕎麦はそんなに好みじゃない。かなしい。さよならお蕎麦、また来てお蕎麦。",
-            "祝日がないです。有休を使うときが来た、ってことですね。私は休みます。",
-            "スタバの新作が激ウマの季節です。アイラブ、桃。",
-            "夏だーっ！海に行きたい、プールに行きたい、泳ぎたい。時間がない。",
-            "もうすぐ新蕎麦の季節です。リマインダー、今年のお蕎麦屋さんの新規開拓。",
-            "新蕎麦の季節です。お蕎麦、食べましたか？私はいっぱい食べます。",
-            "近所のドラストにブレンディスティックがたくさん並ぶ、良い季節です。",
-            "年末は蕎麦屋でバイトしていたころのことを夢に見ます。クリスマスなんてなかった。"
+    if (header && !header.querySelector(".header-day")) {
+        const dayText = document.createElement("p");
+        dayText.className = "header-day";
+        const fixedDayText = [
+            "ハッピー日曜日！",
+            "月曜日だぁ、働け",
+            "火曜日、休日はまだ遠い",
+            "有休取るなら水曜日派",
+            "木曜日って微妙",
+            "金曜日だっ",
+            "明日もお休み土曜日ウェイ"
         ];
-        monthText.textContent = fixedMonthText[new Date().getMonth()];
-        header.prepend(monthText);
+        dayText.textContent = fixedDayText[new Date().getDay()];
+        header.prepend(dayText);
 
         if (siteTitle) {
             const titleRow = document.createElement("div");
             titleRow.className = "header-title-row";
-            header.insertBefore(titleRow, monthText);
+            header.insertBefore(titleRow, dayText);
             titleRow.appendChild(siteTitle);
-            titleRow.appendChild(monthText);
+            titleRow.appendChild(dayText);
         }
     }
 

@@ -1,5 +1,6 @@
 * {
   box-sizing: border-box;
+  font-family: "コーポレート・ロゴM", serif;
 }
 
 html.scrollbar-gutter-stable {
@@ -7,8 +8,14 @@ html.scrollbar-gutter-stable {
 }
 
 @font-face {
-  font-family: "タイムマシンわ号";
-  src: url("../font/timemachine-wa.ttf") format("truetype");
+  font-family: "コーポレート・ロゴB";
+  src: url("../font/Corporate-Logo-Bold-ver2.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "コーポレート・ロゴM";
+  src: url("../font/Corporate-Logo-Medium-ver2.ttf") format("truetype");
   font-display: swap;
 }
 
@@ -25,34 +32,14 @@ html.scrollbar-gutter-stable {
 }
 
 @font-face {
-  font-family: "なごみ極細ゴシック";
-  src: url("../font/NagomiGokubosoGothic-ExtraLight.otf") format("truetype");
-  font-display: swap;
-}
-
-@font-face {
   font-family: "ワープロ明朝";
-  src: url("../font/wapuro-mincho.otf") format("truetype");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "KazukiReiwa Regular";
-  src: url("../font/KazukiReiwa - Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "KazukiReiwa Light";
-  src: url("../font/KazukiReiwa - Light.ttf") format("truetype");
-  font-weight: 300;
-  font-style: normal;
+  src: url("../font/wapuro-mincho.otf") format("opentype");
   font-display: swap;
 }
 
 body {
+  position: relative;
+  min-height: 100vh;
   margin: 0;
   font-family:
     "Noto Serif JP",
@@ -66,12 +53,27 @@ body {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: #fff;
-  background-image:
-    linear-gradient(#e2e2e2 1px, transparent 1px),
-    linear-gradient(90deg, #d0d0d0 1px, transparent 1px);
-  background-size: 30px 30px;
-  background-color: #f9f9f9;
+  background:
+    radial-gradient(var(--pattern-color, #ffd1e7) 2px, transparent 3px),
+    radial-gradient(var(--pattern-color, #ffd1e7) 2px, transparent 3px),
+    var(--diagonal-pattern, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cpath d='M0 0L160 160M0 160L160 0' fill='none' stroke='%23ffd1e7' stroke-width='1' stroke-dasharray='0.1%205.0426' stroke-linecap='round'/%3E%3C/svg%3E")),
+    var(--background-color, #ff42a4);
+  background-size: 160px 160px, 160px 160px, 160px 160px;
+  background-position: 80px 80px, 0 0, 0 0;
+  background-attachment: scroll;
+}
+
+body.home #bg::after {
+  position: absolute;
+  top: var(--heart-y, 0px);
+  left: var(--heart-x, 0px);
+  color: var(--pattern-color, #ffd1e7);
+  content: "❤";
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  line-height: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 
 header {
@@ -86,21 +88,20 @@ header {
   gap: 20px;
 }
 
-.header-month {
+.header-day {
   margin: 0 0 -14px auto;
-  font-family: "アプリ明朝", serif;
-  font-size: 0.9rem;
+  font-size: 1.1rem;
   line-height: 34px;
   white-space: nowrap;
-  color: #777;
+  letter-spacing: 0.08em;
 }
 
 h1 {
   margin: 0;
-  font-family: "アプリ明朝", serif;
-  font-size: 34px;
+  font-family: "コーポレート・ロゴB", serif;
+  font-size: 40px;
   font-weight: normal;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.3em;
   line-height: 34px;
 }
 
@@ -138,34 +139,68 @@ details.library-menu {
   position: relative;
 }
 
+/* 作品庫ボタン */
+.library-menu summary {
+  transition: background 0.2s;
+}
+
+/* プルダウン */
 .submenu {
   position: absolute;
+  top: 100%;
+  left: 0;
   z-index: 10;
-  width: 220px;
-  max-width: 80vw;
+  width: 100%;
+  box-sizing: border-box;
+  background: #f5f5f5;
+  border: 1px solid #ccc;
 }
 
+/* 各リンク */
 .submenu a {
-  display: block;
-  background: #444;
-  border-top: 1px solid #666;
-  padding: 5px 12px;
-  font-size: 0.85rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  background: transparent;
+  color: #333;
+  border-bottom: 1px solid #ddd;
+  padding: 9px 10px;
+  font-size: 0.9rem;
   text-align: left;
-  white-space: normal;
-  overflow-wrap: break-word;
+  white-space: nowrap;
+  transition: background 0.2s;
 }
 
+.submenu a:last-child {
+  border-bottom: none;
+}
+
+/* 英語表記 */
 .submenu span {
-  display: block;
-  font-size: 0.6rem;
-  opacity: 0.8;
+  display: inline;
+  font-size: 0.7rem;
+  color: #888;
+  font-style: normal;
+  opacity: 1;
+  letter-spacing: 0.05em;
 }
 
-.submenu a:hover,
-nav > a:hover,
-summary:hover {
+/* ホバー */
+.submenu a:hover {
+  background: #e5e5e5;
+  color: #111;
+}
+
+nav > a:hover {
   background: #555;
+}
+
+/* 作品庫ボタンのホバー */
+.library-menu summary:hover,
+.library-menu[open] summary {
+  background: #555;
+  color: #fff;
 }
 
 main {
@@ -221,14 +256,13 @@ body.keyboard-navigation .hero-secret-trigger:focus,
   left: 1.1em;
   width: 1.5em;
   height: 1.5em;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.58341 17.3211C3.55316 16.2274 3 15 3 13.0103C3 9.51086 5.45651 6.37366 9.03059 4.82318L9.92328 6.20079C6.58804 8.00539 5.93618 10.346 5.67564 11.822C6.21263 11.5443 6.91558 11.4466 7.60471 11.5105C9.40908 11.6778 10.8312 13.159 10.8312 15C10.8312 16.933 9.26416 18.5 7.33116 18.5C6.2581 18.5 5.23196 18.0095 4.58341 17.3211ZM14.5834 17.3211C13.5532 16.2274 13 15 13 13.0103C13 9.51086 15.4565 6.37366 19.0306 4.82318L19.9233 6.20079C16.588 8.00539 15.9362 10.346 15.6756 11.822C16.2126 11.5443 16.9156 11.4466 17.6047 11.5105C19.4091 11.6778 20.8312 13.159 20.8312 15C20.8312 16.933 19.2642 18.5 17.3312 18.5C16.2581 18.5 15.232 18.0095 14.5834 17.3211Z' fill='%232aa8ba'%3E%3C/path%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.58341 17.3211C3.55316 16.2274 3 15 3 13.0103C3 9.51086 5.45651 6.37366 9.03059 4.82318L9.92328 6.20079C6.58804 8.00539 5.93618 10.346 5.67564 11.822C6.21263 11.5443 6.91558 11.4466 7.60471 11.5105C9.40908 11.6778 10.8312 13.159 10.8312 15C10.8312 16.933 9.26416 18.5 7.33116 18.5C6.2581 18.5 5.23196 18.0095 4.58341 17.3211ZM14.5834 17.3211C13.5532 16.2274 13 15 13 13.0103C13 9.51086 15.4565 6.37366 19.0306 4.82318L19.9233 6.20079C16.588 8.00539 15.9362 10.346 15.6756 11.822C16.2126 11.5443 16.9156 11.4466 17.6047 11.5105C19.4091 11.6778 20.8312 13.159 20.8312 15C20.8312 16.933 19.2642 18.5 17.3312 18.5C16.2581 18.5 15.232 18.0095 14.5834 17.3211Z' fill='%23808080'%3E%3C/path%3E%3C/svg%3E");
   background-repeat: no-repeat;
   content: "";
 }
 
 .hero-quote p {
   margin-top: 0;
-  font-family: "アプリ明朝", serif;
   font-size: 1.1em;
   line-height: 1.8;
   white-space: pre-line;
@@ -260,7 +294,7 @@ h2 {
 
 section p {
   line-height: 2;
-  font-size: 0.9rem;
+  font-size: 1.05rem;
 }
 
 .not-found {
@@ -312,7 +346,6 @@ dl {
 }
 
 dt {
-  color: #666;
   text-align: right;
   font-weight: 600;
 }
@@ -330,8 +363,6 @@ dd {
 .icon {
   width: 200px;
   aspect-ratio: 1 / 1;
-  border: 1px solid #bbb;
-  background: #eee;
   flex-shrink: 0;
   overflow: hidden;
 }
@@ -462,8 +493,12 @@ body.modal-open {
   overflow-y: auto;
   overscroll-behavior: contain;
   white-space: pre-wrap;
-  font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-family: "アプリ明朝", "Yu Mincho", "Hiragino Mincho ProN", serif;
   line-height: 1.8;
+}
+
+.modal-text-content * {
+  font-family: "アプリ明朝", "Yu Mincho", "Hiragino Mincho ProN", serif;
 }
 
 .secret-info-group {
@@ -532,7 +567,6 @@ body.modal-open {
 }
 
 .favorite-list li {
-  font-size: 0.9rem;
   line-height: 2;
 }
 
@@ -542,14 +576,14 @@ body.modal-open {
   width: 0.9em;
   height: 0.9em;
   margin-right: 0.8em;
-  background-color: #3bb9cb;
+  background-color: var(--accent-color, #c90072);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 /* iPadとか */
 @media (max-width: 900px){
-  .header-month {
+  .header-day {
     display: none;
   }
 }
@@ -646,8 +680,8 @@ footer {
   width: min(900px, 90%);
   margin: 80px auto 30px;
   font-size: 0.85em;
-  color: #888;
-  border-top: 1px solid #ccc;
+  /* color: #888; */
+  border-top: 1px solid #333;
   padding-top: 15px;
   text-align: center;
 }
@@ -687,29 +721,44 @@ footer {
   font-family: "ワープロ明朝", serif;
   position: absolute;
   z-index: 1000;
-  max-width: 80vw;
-  padding: 6px 12px;
-  background: #fff176;
-  color: #164653;
+  width: max-content;
+  max-width: min(80vw, calc(100% - 16px));
+  padding: 12px 20px;
+  border-radius: 10px;
+  background-color: #e6e5ef;
+  color: #333;
   font-size: 14px;
   line-height: 1.4;
-  white-space: nowrap;
   pointer-events: none;
+  isolation: isolate;
   transform: translate(-50%, -100%);
+}
+
+#page-gif {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 77px;
+  max-width: 20vw;
+  max-height: 16vh;
+  object-fit: contain;
+  z-index: 999;
+  pointer-events: none;
+  visibility: hidden;
 }
 
 .gif-bubble::after {
   content: "";
-
   position: absolute;
   top: calc(100% - 1px);
   left: var(--tail-x, 50%);
-  transform: translateX(-50%);
-
-  width: 7px;
-  height: 7px;
-  border-top: 7px solid #fff176;
-  border-right: 7px solid #fff176;
+  z-index: -1;
+  width: 20px;
+  height: 12px;
+  box-sizing: border-box;
+  background-color: #e6e5ef;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  translate: -50% 0;
 }
 
 .gif-bubble.is-below {
@@ -719,8 +768,5 @@ footer {
 .gif-bubble.is-below::after {
   top: auto;
   bottom: calc(100% - 1px);
-  border-top: 0;
-  border-right: 0;
-  border-bottom: 7px solid #fff176;
-  border-left: 7px solid #fff176;
+  clip-path: polygon(0 100%, 100% 100%, 50% 0);
 }

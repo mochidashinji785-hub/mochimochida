@@ -8,22 +8,32 @@ document.addEventListener("pointerdown", () => {
   document.body.classList.remove("keyboard-navigation");
 });
 
+const background = document.getElementById("bg");
+if (background) {
+  const tileSize = 160;
+  const dotOffset = Math.random() < 0.5 ? 0 : tileSize / 2;
+  const pickDotPosition = (size) => {
+    const maxPosition = Math.max(0, size - 10 - dotOffset);
+    const positionCount = Math.floor(maxPosition / tileSize) + 1;
+    return dotOffset + Math.floor(Math.random() * positionCount) * tileSize;
+  };
+
+  background.style.setProperty("--heart-x", `${pickDotPosition(background.clientWidth)}px`);
+  background.style.setProperty("--heart-y", `${pickDotPosition(background.clientHeight)}px`);
+}
+
 const heroQuotes = [
   {
-    text: "きっと、今日の広い朝は、あれのためにある。",
-    source: "遺灰と黙示録"
+    text: "えたいの知れない不吉な塊が私の心を始終圧えつけていた。",
+    source: "梶井基次郎『檸檬』"
   },
   {
-    text: "深いため息と、火の爆ぜる小さな音は同時だった。\n何もない視界に光が灯る。",
-    source: "無光の街のオフィーリア —あの日見た蒼炎、空と声の色—"
+    text: "驚懼の中にも、彼は咄嗟とっさに思いあたって、叫んだ。\n「その声は、我が友、李徴子ではないか？」",
+    source: "中島敦『山月記』"
   },
   {
-    text: "冬の夜は、やっぱりあの人だった。",
-    source: "from twilight to dawn『これがいつか恋になるとして』"
-  },
-  {
-    text: "光を織り交ぜた金糸の髪は、彼の歩みに合わせ、\nふわり、ゆらりと揺れる。",
-    source: "青い空は貴方"
+    text: "夏草や兵どもが夢の跡",
+    source: "松尾芭蕉『奥の細道』"
   }
 ];
 const heroQuote = heroQuotes[Math.floor(Math.random() * heroQuotes.length)];

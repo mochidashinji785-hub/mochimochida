@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,noarchive,nofollow,noimageindex">
+  <title>作品庫 / 小説</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/bookshelf.css">
+</head>
+
+<body>
+  <div id="bg"></div>
+
+  <header>
+    <h1>あたしたち展望所</h1>
+
+    <nav>
+      <a href="../index.html">トップ</a>
+      <a href="../profile.html">管理人</a>
+      <details class="library-menu">
+        <summary>作品庫</summary>
+        <div class="submenu">
+          <a href="index.html">小説<span>novel</span></a>
+          <a href="../tanka/index.html">短歌<span>tanka</span></a>
+          <a href="../poem/index.html">詩<span>poem</span></a>
+        </div>
+      </details>
+      <a href="../contact.html">連絡先</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="bookshelf bookshelf--dabiho">
+
+      <h2>作品庫</h2>
+
+      <p class="shelf-description">
+        これまでに書いた小説の一覧です。
+      </p>
+
+      <div class="shelf-section">
+        <h3>未完成な心たち</h3>
+
+        <div class="books">
+
+          <button
+            type="button"
+            class="book-item"
+            data-modal-text="text/sample.txt"
+            data-modal-title="サンプル"
+            aria-haspopup="dialog"
+          >
+            <div class="book-cover">
+              <img src="../image/icon.png" alt="サンプル">
+            </div>
+            <p class="book-title">
+              <span>サンプル</span>
+            </p>
+          </button>
+
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <dialog class="text-modal" data-text-modal aria-labelledby="bookTextModalTitle">
+    <div class="text-modal-header">
+      <h3 id="bookTextModalTitle" data-modal-title></h3>
+    </div>
+    <div class="modal-text-content" data-modal-content></div>
+    <div class="text-modal-footer">
+      <button type="button" class="modal-close" data-modal-close>閉じる</button>
+    </div>
+  </dialog>
+
+  <footer>
+    © 2026 mochimochida<br>
+    <a href="../404.html?from=hidden" class="hidden-elements">スペシャルサンクス、R氏</a>
+  </footer>
+
+  <script src="../js/bookshelf.js"></script>
+  <script src="../js/common.js"></script>
+</body>
+</html>
