@@ -37,7 +37,7 @@
       <h2>こちらは行き止まりです</h2>
       <p>移動、または削除された可能性があります。</p>
       
-      <a id="notFoundBack" class="not-found-home" href="index.html">&nbsp;← トップへ戻る&nbsp;</a>
+      <a id="notFoundBack" class="not-found-home" href="index.html"><span class="back-arrow" aria-hidden="true">←</span>&nbsp;トップへ戻る&nbsp;</a>
     </section>
   </main>
 
@@ -51,7 +51,7 @@
     const backLink = document.getElementById("notFoundBack");
 
     if (fromHiddenLink) {
-      backLink.textContent = "\u00a0← BACK\u00a0";
+      backLink.innerHTML = '<span class="back-arrow" aria-hidden="true">←</span>&nbsp;BACK&nbsp;';
       backLink.href = "#";
       backLink.addEventListener("click", (event) => {
         event.preventDefault();

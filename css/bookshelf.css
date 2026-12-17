@@ -152,7 +152,12 @@
 .text-modal--tanka .modal-text-content {
   text-align: center;
   white-space: pre-line;
+  overflow-wrap: anywhere;
   /* writing-mode: vertical-rl; */
+}
+
+.tanka-break {
+  display: inline;
 }
 
 .text-modal--poem .modal-text-content {
@@ -438,6 +443,7 @@
 
   .text-modal--poem .modal-text-content {
     width: 100%;
+    text-align: center;
   }
 
   .shelf-section {

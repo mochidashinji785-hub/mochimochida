@@ -5,8 +5,21 @@
 }
 
 .contact-divider {
-  font-family: initial;
   text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+  font-family: initial;
+}
+
+.contact-divider-dots {
+  width: 3.5em;
+  height: 0.55em;
+  background-image: radial-gradient(circle, currentColor 1px, transparent 1.5px);
+  background-position: center;
+  background-repeat: repeat-x;
+  background-size: 8px 100%;
 }
 
 #contactForm section {

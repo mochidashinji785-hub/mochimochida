@@ -180,6 +180,8 @@ details.library-menu {
 /* 英語表記 */
 .submenu span {
   display: inline;
+  margin-left: auto;
+  text-align: right;
   font-size: 0.7rem;
   color: #888;
   font-style: normal;
@@ -232,6 +234,7 @@ main {
   outline: none;
   background: transparent;
   cursor: default;
+  pointer-events: none;
 }
 
 body.keyboard-navigation .hero-secret-trigger:focus,
