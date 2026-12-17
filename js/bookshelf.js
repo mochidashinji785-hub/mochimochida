@@ -99,6 +99,29 @@ function setupBookTextModal() {
 
     if (!content) return;
 
+    const updateTankaBreaks = () => {
+      const breakElements = content.querySelectorAll(".tanka-break");
+      if (breakElements.length === 0) return;
+
+      const measure = document.createElement("span");
+      const contentStyle = window.getComputedStyle(content);
+      measure.style.position = "fixed";
+      measure.style.visibility = "hidden";
+      measure.style.whiteSpace = "nowrap";
+      measure.style.font = contentStyle.font;
+      measure.textContent = content.textContent;
+      document.body.appendChild(measure);
+
+      const fits = measure.getBoundingClientRect().width <= content.clientWidth;
+      measure.remove();
+
+      breakElements.forEach((breakElement) => {
+        breakElement.style.display = fits ? "inline" : "none";
+      });
+    };
+
+    window.addEventListener("resize", updateTankaBreaks);
+
     document.querySelectorAll("[data-modal-text], [data-modal-inline]").forEach((button) => {
       button.addEventListener("click", async () => {
         const textPath = button.dataset.modalText;
@@ -146,6 +169,7 @@ function setupBookTextModal() {
 
         if (inlineTemplate instanceof HTMLTemplateElement) {
           content.replaceChildren(inlineTemplate.content.cloneNode(true));
+          requestAnimationFrame(updateTankaBreaks);
           return;
         }
 

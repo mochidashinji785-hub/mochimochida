@@ -140,6 +140,13 @@ body.not-found-page .not-found-home {
   transition: opacity 0.3s, transform 0.3s;
 }
 
+body.not-found-page .back-arrow {
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: 1.1em;
+  letter-spacing: 0;
+}
+
 body.not-found-page .not-found-home:hover {
   background: transparent;
   opacity: 0.5;
