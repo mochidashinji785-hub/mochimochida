@@ -331,7 +331,7 @@
 }
 
 .book-unlock-answer:focus {
-  outline: 1.5px solid #2aa8ba;
+  outline: 1.5px solid #777;
 }
 
 .book-unlock-hint.show {
@@ -433,6 +433,10 @@
 @media (max-width: 600px) {
 
   .bookshelf {
+    width: 100%;
+  }
+
+  .text-modal--poem .modal-text-content {
     width: 100%;
   }
 

@@ -13,8 +13,13 @@ if (siteBackground && document.body.classList.contains("not-found-page")) {
         return dotOffset + Math.floor(Math.random() * positionCount) * tileSize;
     };
 
-    siteBackground.style.setProperty("--heart-x", `${pickDotPosition(siteBackground.clientWidth)}px`);
-    siteBackground.style.setProperty("--heart-y", `${pickDotPosition(siteBackground.clientHeight)}px`);
+    const placeHeart = () => {
+        siteBackground.style.setProperty("--heart-x", `${pickDotPosition(siteBackground.clientWidth)}px`);
+        siteBackground.style.setProperty("--heart-y", `${pickDotPosition(siteBackground.clientHeight)}px`);
+    };
+
+    placeHeart();
+    window.addEventListener("resize", placeHeart);
 }
 
 if (siteBackground && !document.body.classList.contains("not-found-page")) {
