@@ -18,8 +18,13 @@ if (background) {
     return dotOffset + Math.floor(Math.random() * positionCount) * tileSize;
   };
 
-  background.style.setProperty("--heart-x", `${pickDotPosition(background.clientWidth)}px`);
-  background.style.setProperty("--heart-y", `${pickDotPosition(background.clientHeight)}px`);
+  const placeHeart = () => {
+    background.style.setProperty("--heart-x", `${pickDotPosition(background.clientWidth)}px`);
+    background.style.setProperty("--heart-y", `${pickDotPosition(background.clientHeight)}px`);
+  };
+
+  placeHeart();
+  window.addEventListener("resize", placeHeart);
 }
 
 const heroQuotes = [
@@ -28,7 +33,7 @@ const heroQuotes = [
     source: "梶井基次郎『檸檬』"
   },
   {
-    text: "驚懼の中にも、彼は咄嗟とっさに思いあたって、叫んだ。\n「その声は、我が友、李徴子ではないか？」",
+    text: "驚懼の中にも、彼は咄嗟に思いあたって、叫んだ。\n「その声は、我が友、李徴子ではないか？」",
     source: "中島敦『山月記』"
   },
   {

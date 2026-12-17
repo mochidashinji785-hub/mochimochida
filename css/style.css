@@ -67,11 +67,12 @@ body.home #bg::after {
   position: absolute;
   top: var(--heart-y, 0px);
   left: var(--heart-x, 0px);
-  color: var(--pattern-color, #ffd1e7);
-  content: "❤";
-  font-family: Arial, sans-serif;
-  font-size: 11px;
-  line-height: 1;
+  content: "";
+  width: 11px;
+  height: 11px;
+  background-color: var(--pattern-color, #ffd1e7);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E") center / contain no-repeat;
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
@@ -99,7 +100,7 @@ header {
 h1 {
   margin: 0;
   font-family: "コーポレート・ロゴB", serif;
-  font-size: 40px;
+  font-size: 30px;
   font-weight: normal;
   letter-spacing: 0.3em;
   line-height: 34px;
@@ -560,6 +561,30 @@ body.modal-open {
   }
 }
 
+@media (max-width: 600px) {
+  .text-modal {
+    width: calc(100vw - 20px);
+    max-width: none;
+    max-height: calc(100vh - 20px);
+    padding: 16px;
+  }
+
+  .modal-text-content {
+    max-height: min(68vh, 520px);
+    padding: 0.8em 0;
+    font-size: 0.95rem;
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+    line-break: strict;
+    text-wrap: pretty;
+  }
+
+  .text-modal--poem .modal-text-content {
+    width: 100%;
+  }
+}
+
 .favorite-list ul {
   list-style: none;
   padding: 0;
@@ -623,19 +648,19 @@ body.modal-open {
   display: inline;
   padding: 2px 7px;
   margin-left: 2px;
-  color: #2aa8ba;
+  color: #777;
   text-decoration: none;
   transition: all .2s ease;
 }
 
 .internal-link a:hover {
-  color: #3bb9cb;
+  color: #555;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .external-link {
-  color: #2aa8ba;
+  color: #777;
   display: inline-flex;
   align-items: center;
   gap: 9px;
@@ -649,7 +674,7 @@ body.modal-open {
 
 .external-link__text {
   text-decoration: underline;
-  text-decoration-color: #2aa8ba;
+  text-decoration-color: #777;
   text-decoration-thickness: 1px;
   text-underline-offset: 5px;
 }
@@ -664,11 +689,11 @@ body.modal-open {
   width: 17px;
   height: 17px;
 
-  color: #2aa8ba;
+  color: #777;
   font-size: 12px;
   line-height: 1;
 
-  border: 1px solid #2aa8ba;
+  border: 1px solid #777;
   border-radius: 2px;
 }
 
