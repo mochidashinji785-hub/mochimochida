@@ -55,6 +55,8 @@ const pageOptions = document.getElementById("pageOptions");
 const status = document.getElementById("status");
 const submitButton = document.getElementById("submitButton");
 const bookSelect = document.getElementById("bookSelect");
+let isSubmitting = false;
+let submissionComplete = false;
 
 // ==========================================
 // 選択肢を自動生成
@@ -89,6 +91,8 @@ form.querySelectorAll('input[name="category"]')
   .forEach(input => {
     input.addEventListener("change", () => {
       const value = input.value;
+      if (submissionComplete) return;
+      isSubmitting = false;
       status.textContent = "";
       status.classList.remove("error");
       // すべて非表示
@@ -108,7 +112,7 @@ form.querySelectorAll('input[name="category"]')
       bookSelect.required = false;
 
       // 作品についての感想・誤字報告
-      if (value === "作品についての感想・誤字報告") {
+      if (value === "感想・誤字脱字") {
         bookSection.hidden = false;
         bookSelect.required = true;
         bookMessage.required = true;
@@ -116,7 +120,7 @@ form.querySelectorAll('input[name="category"]')
       }
 
       // サイトの不具合
-      else if (value === "サイトの不具合・バグ報告") {
+      else if (value === "バグ報告") {
         bugSection.hidden = false;
         bugMessage.required = true;
         submitButton.hidden = false;
@@ -142,6 +146,13 @@ form.querySelectorAll('input[name="category"]')
 // ==========================================
 
 function updateSubmitButton() {
+  if (submissionComplete) {
+    submitButton.hidden = true;
+    submitButton.disabled = true;
+    submitButton.setAttribute("aria-hidden", "true");
+    return;
+  }
+
   const category =
     form.querySelector('input[name="category"]:checked');
 
@@ -153,11 +164,11 @@ function updateSubmitButton() {
 
   let isComplete = false;
 
-  if (category.value === "作品についての感想・誤字報告") {
+  if (category.value === "感想・誤字脱字") {
     isComplete =
       bookSelect.value !== "" &&
       bookMessage.value.trim() !== "";
-  } else if (category.value === "サイトの不具合・バグ報告") {
+  } else if (category.value === "バグ報告") {
     const selectedPages =
       pageOptions.querySelectorAll('input[name="pages"]:checked');
     isComplete =
@@ -171,6 +182,7 @@ function updateSubmitButton() {
 
   submitButton.hidden = false;
   submitButton.disabled = !isComplete;
+  submitButton.removeAttribute("aria-hidden");
 }
 
 bookSelect.addEventListener("change", updateSubmitButton);
@@ -204,8 +216,10 @@ pageOptions.addEventListener("change", () => {
 // Googleフォーム送信
 // ==========================================
 
-form.addEventListener("submit", event => {
+form.addEventListener("submit", async event => {
   event.preventDefault();
+
+  if (isSubmitting) return;
 
   if (
     GOOGLE_FORM_URL.includes("FORM_ID") ||
@@ -223,112 +237,77 @@ form.addEventListener("submit", event => {
   }
 
   status.classList.remove("error");
+  isSubmitting = true;
+  submitButton.hidden = true;
+  submitButton.disabled = true;
 
   const selectedCategory =
     form.querySelector('input[name="category"]:checked').value;
 
-  const postForm = document.createElement("form");
-
-  postForm.action = GOOGLE_FORM_URL;
-  postForm.method = "POST";
-  postForm.target = "googleFormFrame";
-
-  // Googleフォームへ送る値
-  const values = [];
+  const formData = new URLSearchParams();
 
   // 質問1
-  values.push({
-    name: ENTRY_IDS.category,
-    value: selectedCategory === "その他"
-      ? "__other_option__"
-      : selectedCategory
-  });
+  formData.append(
+    ENTRY_IDS.category,
+    selectedCategory === "その他" ? "__other_option__" : selectedCategory
+  );
 
   // 質問2・3
-  if (selectedCategory === "作品についての感想・誤字報告") {
-    values.push({
-      name: ENTRY_IDS.book,
-      value: bookSelect.value
-    });
-
-    values.push({
-      name: ENTRY_IDS.bookMessage,
-      value: bookMessage.value
-    });
+  if (selectedCategory === "感想・誤字脱字") {
+    formData.append(ENTRY_IDS.book, bookSelect.value);
+    formData.append(ENTRY_IDS.bookMessage, bookMessage.value);
   }
 
   // 質問4・5
-  else if (selectedCategory === "サイトの不具合・バグ報告") {
+  else if (selectedCategory === "バグ報告") {
     const selectedPages =
       form.querySelectorAll('input[name="pages"]:checked');
 
     selectedPages.forEach(page => {
-      values.push({
-        name: ENTRY_IDS.pages,
-        value: page.value
-      });
+      formData.append(ENTRY_IDS.pages, page.value);
     });
 
-    values.push({
-      name: ENTRY_IDS.bugMessage,
-      value: bugMessage.value
-    });
+    formData.append(ENTRY_IDS.bugMessage, bugMessage.value);
   }
 
   // 質問6：その他
   else if (selectedCategory === "その他") {
-    values.push({
-      name: ENTRY_IDS.category + ".other_option_response",
-      value: otherText.value
-    });
-
-    values.push({
-      name: ENTRY_IDS.otherDetail,
-      value: otherDetail.value
-    });
+    formData.append(
+      ENTRY_IDS.category + ".other_option_response",
+      otherText.value
+    );
+    formData.append(ENTRY_IDS.otherDetail, otherDetail.value);
   }
-
-  // POST用のinputを生成
-  values.forEach(item => {
-    const input = document.createElement("input");
-
-    input.type = "hidden";
-    input.name = item.name;
-    input.value = item.value;
-
-    postForm.appendChild(input);
-
-    const sentinel = document.createElement("input");
-    sentinel.type = "hidden";
-    sentinel.name = item.name + "_sentinel";
-    sentinel.value = "";
-    postForm.appendChild(sentinel);
-  });
-
-  [
-    ["fvv", "1"],
-    ["pageHistory", "0"],
-    ["fbzx", "-1846768452905012280"]
-  ].forEach(([name, value]) => {
-    const input = document.createElement("input");
-    input.type = "hidden";
-    input.name = name;
-    input.value = value;
-    postForm.appendChild(input);
-  });
-
-  document.body.appendChild(postForm);
 
   status.textContent = "送信しています...";
 
-  const iframe = document.getElementById("googleFormFrame");
-  const onSubmitted = () => {
-    postForm.remove();
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(() => controller.abort(), 15000);
+
+  try {
+    await fetch(GOOGLE_FORM_URL, {
+      method: "POST",
+      mode: "no-cors",
+      body: formData,
+      signal: controller.signal
+    });
+    window.clearTimeout(timeoutId);
+
+    submissionComplete = true;
+    isSubmitting = false;
     status.textContent =
       "ありがとうございます！";
-  };
-  iframe.addEventListener("load", onSubmitted, { once: true });
-
-  postForm.submit();
+    submitButton.hidden = true;
+    submitButton.disabled = true;
+    submitButton.setAttribute("aria-hidden", "true");
+  } catch (error) {
+    window.clearTimeout(timeoutId);
+    isSubmitting = false;
+    status.textContent = "送信に失敗しました。もう一度お試しください。";
+    status.classList.add("error");
+    submitButton.hidden = false;
+    submitButton.disabled = false;
+    submitButton.removeAttribute("aria-hidden");
+  }
 
 });

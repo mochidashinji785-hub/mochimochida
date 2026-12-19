@@ -498,6 +498,7 @@ body.modal-open {
   overscroll-behavior: contain;
   white-space: pre-wrap;
   font-family: "アプリ明朝", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 0.9rem;
   line-height: 1.8;
 }
 
@@ -575,7 +576,7 @@ body.modal-open {
   .modal-text-content {
     max-height: min(68vh, 520px);
     padding: 0.8em 0;
-    font-size: 0.95rem;
+    font-size: 0.88rem;
     line-height: 1.9;
     overflow-wrap: anywhere;
     word-break: keep-all;
