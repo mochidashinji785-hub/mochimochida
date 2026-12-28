@@ -32,7 +32,6 @@
 
   <main>
     <section class="bookshelf bookshelf--tokoho">
-
       <h2>・。⋈・。作品庫・。⋈・。</h2>
 
       <p class="shelf-description">
@@ -40,123 +39,44 @@
       </p>
 
       <div class="shelf-section">
-        <h3>卒業まで</h3>
-
+        <h3>オモチツキ打ち上げ編</h3>
         <div class="books">
+          <button
+            type="button"
+            class="book-item"
+            data-modal-text-mobile="text/mobile/sotsugyou-made.txt"
+            data-modal-text-pc="text/pc/sotsugyou-made.txt"
+            data-modal-title="卒業まで"
+            aria-haspopup="dialog"
+          >
+            <div class="book-cover no-image">
+              <img src="#" alt="卒業まで">
+            </div>
+            <p class="book-title"><span>卒業まで</span></p>
+          </button>
 
           <button
             type="button"
             class="book-item"
-            data-modal-inline="tanka-1"
+            data-modal-text-mobile="text/mobile/shinsotsu-kara.txt"
+            data-modal-text-pc="text/pc/shinsotsu-kara.txt"
+            data-modal-title="新卒から"
             aria-haspopup="dialog"
           >
             <div class="book-cover no-image">
-              <img src="#" alt="短歌">
+              <img src="#" alt="新卒から">
             </div>
+            <p class="book-title"><span>新卒から</span></p>
           </button>
-          <template id="tanka-1">
-            <div>風光る<wbr><span class="tanka-break"> </span>今日すれちがう人皆にメイクの秘訣を教えたい朝</div>
-          </template>
-
-          <button
-            type="button"
-            class="book-item"
-            data-modal-inline="tanka-2"
-            aria-haspopup="dialog"
-          >
-            <div class="book-cover no-image">
-              <img src="#" alt="短歌">
-            </div>
-          </button>
-          <template id="tanka-2">
-            <div>わざと髪高く結んだ<wbr>スカートの長さで友達が決まる春</div>
-          </template>
-
-          <button
-            type="button"
-            class="book-item"
-            data-modal-inline="tanka-3"
-            aria-haspopup="dialog"
-          >
-            <div class="book-cover no-image">
-              <img src="#" alt="短歌">
-            </div>
-          </button>
-          <template id="tanka-3">
-            <div>ハローキティ柄の絆創膏を貼る<wbr>どうせ傷ならかわいい傷がいい</div>
-          </template>
-
-          <button
-            type="button"
-            class="book-item"
-            data-modal-inline="tanka-4"
-            aria-haspopup="dialog"
-          >
-            <div class="book-cover no-image">
-              <img src="#" alt="短歌">
-            </div>
-          </button>
-          <template id="tanka-4">
-            <div>すりきれた横断歩道を渡ること<wbr><span class="tanka-break"> </span>この感性を信じぬくこと</div>
-          </template>
-
-          <button
-            type="button"
-            class="book-item"
-            data-modal-inline="tanka-5"
-            aria-haspopup="dialog"
-          >
-            <div class="book-cover no-image">
-              <img src="#" alt="短歌">
-            </div>
-          </button>
-          <template id="tanka-5">
-            <div>うるさくて一方的に呪ってた子の<wbr>筆跡が綺麗で苦しい</div>
-          </template>
-
-          <button
-            type="button"
-            class="book-item"
-            data-modal-inline="tanka-6"
-            aria-haspopup="dialog"
-          >
-            <div class="book-cover no-image">
-              <img src="#" alt="短歌">
-            </div>
-          </button>
-          <template id="tanka-6">
-            <div>暗闇は結局人間界に甘い<wbr><span class="tanka-break"> </span>本は日陰になる場所へ置く</div>
-          </template>
-
         </div>
       </div>
-      
-      <div class="shelf-section">
-        <h3>新卒から</h3>
-
-        <div class="books">
-
-          <button
-            type="button"
-            class="book-item"
-            data-modal-inline="tanka-7"
-            aria-haspopup="dialog"
-          >
-            <div class="book-cover no-image">
-              <img src="#" alt="短歌">
-            </div>
-          </button>
-          <template id="tanka-7">
-            <div>残業して帰る<wbr><span class="tanka-break"> </span>閉まっていてもなお楽しい桜まつりの屋台</div>
-          </template>
-
-        </div>
-      </div>
-
     </section>
   </main>
 
-  <dialog class="text-modal text-modal--tanka" data-text-modal aria-label="短歌本文">
+  <dialog class="text-modal text-modal--tanka" data-text-modal aria-labelledby="tankaTextModalTitle">
+    <div class="text-modal-header">
+      <h3 id="tankaTextModalTitle" data-modal-title></h3>
+    </div>
     <div class="modal-text-content" data-modal-content></div>
     <div class="text-modal-footer">
       <button type="button" class="modal-close" data-modal-close>閉じる</button>

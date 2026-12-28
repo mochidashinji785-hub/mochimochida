@@ -96,6 +96,8 @@ function setupBookTextModal() {
     const closeButton = modal.querySelector("[data-modal-close]");
     let pageScrollY = 0;
     let textRequestId = 0;
+    let activeButton = null;
+    const mobileMedia = window.matchMedia("(max-width: 600px)");
 
     if (!content) return;
 
@@ -122,9 +124,43 @@ function setupBookTextModal() {
 
     window.addEventListener("resize", updateTankaBreaks);
 
-    document.querySelectorAll("[data-modal-text], [data-modal-inline]").forEach((button) => {
+    const getResponsiveTextPath = (button) => {
+      const mobilePath = button.dataset.modalTextMobile;
+      const desktopPath = button.dataset.modalTextPc;
+      if (mobileMedia.matches && mobilePath) return mobilePath;
+      if (!mobileMedia.matches && desktopPath) return desktopPath;
+      return button.dataset.modalText;
+    };
+
+    const loadText = async (button, textPath) => {
+      const requestId = ++textRequestId;
+
+      try {
+        const response = await fetch(textPath);
+        if (!response.ok) {
+          throw new Error(`${textPath} を読み込めませんでした: ${response.status}`);
+        }
+
+        const text = await response.text();
+        if (requestId !== textRequestId || !modal.open) return;
+        content.textContent = text;
+      } catch (error) {
+        if (requestId !== textRequestId || !modal.open) return;
+        console.error(error);
+        content.textContent = "本文を読み込めませんでした。";
+      }
+    };
+
+    mobileMedia.addEventListener("change", () => {
+      if (!modal.open || !activeButton) return;
+      const textPath = getResponsiveTextPath(activeButton);
+      if (textPath) loadText(activeButton, textPath);
+    });
+
+    document.querySelectorAll("[data-modal-text], [data-modal-text-mobile], [data-modal-text-pc], [data-modal-inline]").forEach((button) => {
       button.addEventListener("click", async () => {
-        const textPath = button.dataset.modalText;
+        activeButton = button;
+        const textPath = getResponsiveTextPath(button);
         const inlineContentId = button.dataset.modalInline;
         const inlineTemplate = inlineContentId
           ? document.getElementById(inlineContentId)

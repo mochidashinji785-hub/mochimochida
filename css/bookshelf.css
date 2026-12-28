@@ -442,6 +442,8 @@
 
   .text-modal--poem .modal-text-content {
     width: 100%;
+    max-width: 100%;
+    margin-inline: 0;
     text-align: left;
   }
 
